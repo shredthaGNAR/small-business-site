@@ -1,0 +1,43 @@
+---
+import Braid from './Braid.astro';
+
+interface Props {
+  title: string;
+  lead?: string;
+  /** Uses a smaller title, for titles that are whole sentences. */
+  compact?: boolean;
+}
+
+const { title, lead, compact = false } = Astro.props;
+---
+
+<section class:list={['page-header', 'band', { 'page-header--compact': compact }]}>
+  <div class="container page-header__inner">
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+  <Braid size="small" lines={5} />
+</section>
+
+<style>
+  .page-header__inner {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: clamp(2.5rem, 4vw + 1rem, 5rem) clamp(2rem, 4vw, 4rem);
+  }
+
+  .page-header h1 {
+    max-width: 16ch;
+  }
+
+  .page-header--compact h1 {
+    max-width: 30ch;
+    font-size: var(--text-h2);
+    line-height: 1.05;
+  }
+
+  .page-header .lead {
+    max-width: 44ch;
+    color: var(--ink-on-dark-muted);
+  }
+</style>

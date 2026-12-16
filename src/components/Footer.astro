@@ -1,0 +1,136 @@
+---
+import { site } from '../content/site';
+import { phoneHref } from '../lib/text';
+import Mark from './Mark.astro';
+
+const year = new Date().getFullYear();
+const pages = [
+  { href: '/services/', label: 'Services' },
+  { href: '/work/', label: 'Work' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+---
+
+<footer class="footer band band--ink">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <a class="footer__name" href="/">
+          <Mark />
+          <span>{site.name}</span>
+        </a>
+        <p class="muted">{site.tagline}</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer__heading">Pages</p>
+        <ul>
+          {
+            pages.map((page) => (
+              <li>
+                <a href={page.href}>{page.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div>
+        <p class="footer__heading">Contact</p>
+        <address>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={phoneHref(site.phone)}>{site.phone}</a>
+          <span>
+            {site.address.street}
+            <br />
+            {site.address.city}
+            <br />
+            {site.address.postcode}
+          </span>
+        </address>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="muted">© {year} {site.legalName}</p>
+      {
+        site.social.length > 0 && (
+          <ul>
+            {site.social.map((link) => (
+              <li>
+                <a href={link.url}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--space-section) 2rem;
+  }
+
+  .footer__top {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .footer__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--text-h2);
+    font-weight: 800;
+    font-stretch: 125%;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+
+  .footer__name:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 0.12em;
+  }
+
+  .footer__heading {
+    margin-block-end: 0.75rem;
+    font-weight: 700;
+  }
+
+  .footer ul {
+    display: grid;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer address {
+    display: grid;
+    gap: 0.5rem;
+    font-style: normal;
+  }
+
+  .footer a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-start: 4rem;
+    font-size: var(--text-small);
+  }
+
+  @media (min-width: 900px) {
+    .footer__top {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+  }
+</style>

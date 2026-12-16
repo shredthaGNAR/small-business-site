@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  metric: CollectionEntry<'cases'>['data']['metrics'][number];
+}
+
+const { metric } = Astro.props;
+---
+
+<p class="metric">
+  <span class="metric__label">{metric.label}</span>
+  <strong class="metric__after">{metric.after}</strong>
+  {metric.before && <span class="metric__before">was {metric.before}</span>}
+</p>
+
+<style>
+  .metric {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .metric__after {
+    font-size: var(--text-h2);
+    font-weight: 800;
+    font-stretch: 125%;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  /* Set by the block that shows the result, so it reads on any background. */
+  .metric__before {
+    color: var(--metric-muted, var(--ink-muted));
+  }
+</style>

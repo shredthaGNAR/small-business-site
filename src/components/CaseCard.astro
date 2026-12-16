@@ -1,0 +1,103 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Metric from './Metric.astro';
+
+interface Props {
+  entry: CollectionEntry<'cases'>;
+  tone?: 'ultramarine' | 'ink' | 'tint' | 'white';
+  /** "row" puts the result beside the description instead of above it. */
+  layout?: 'card' | 'row';
+}
+
+const { entry, tone = 'ultramarine', layout = 'card' } = Astro.props;
+const { title, client, summary, metrics } = entry.data;
+const headline = metrics[0];
+if (!headline) {
+  throw new Error(`The case study "${entry.id}" needs at least one result.`);
+}
+---
+
+<a class:list={['case', `case--${tone}`, `case--${layout}`]} href={`/work/${entry.id}/`}>
+  <div class="case__result">
+    <Metric metric={headline} />
+  </div>
+  <div class="case__body">
+    <p class="case__client">{client}</p>
+    <h3 class="case__title">{title}</h3>
+    <p class="case__summary">{summary}</p>
+    <span class="text-link">Read the case study</span>
+  </div>
+</a>
+
+<style>
+  .case {
+    display: grid;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .case__result {
+    display: grid;
+    align-content: end;
+    min-height: 14rem;
+    padding: 1.5rem;
+  }
+
+  .case--ultramarine .case__result {
+    background: var(--ultramarine);
+    color: var(--white);
+    --metric-muted: var(--ink-on-dark-muted);
+  }
+
+  .case--ink .case__result {
+    background: var(--ink);
+    color: var(--white);
+    --metric-muted: var(--ink-on-dark-muted);
+  }
+
+  .case--tint .case__result {
+    background: var(--tint);
+  }
+
+  .case--white .case__result {
+    background: var(--white);
+  }
+
+  .case__body {
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 1.5rem 0;
+    justify-items: start;
+  }
+
+  .case__client {
+    font-weight: 700;
+  }
+
+  .case__summary {
+    max-width: 44ch;
+    color: var(--ink-muted);
+  }
+
+  .case:hover .case__title {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.08em;
+  }
+
+  @media (min-width: 900px) {
+    .case--row {
+      grid-template-columns: 2fr 3fr;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .case--row .case__result {
+      min-height: 18rem;
+    }
+
+    .case--row .case__body {
+      padding-block: 0;
+    }
+  }
+</style>

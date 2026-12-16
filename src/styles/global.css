@@ -1,0 +1,268 @@
+:root {
+  --ultramarine: #1e33ea;
+  --ink: #000000;
+  --paper: #f0f1f5;
+  --white: #ffffff;
+  --tint: #d9ddfb;
+  --ink-muted: #4b4f5c;
+  --ink-on-dark-muted: rgb(255 255 255 / 0.82);
+
+  --font: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  --text-display: clamp(2.75rem, 7.6vw, 7rem);
+  --text-h1: clamp(3rem, 11vw, 9.5rem);
+  --text-h2: clamp(2rem, 4.2vw, 3.75rem);
+  --text-h3: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
+  --text-lead: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-small: 0.9375rem;
+
+  --leading-tight: 0.95;
+  --leading-body: 1.6;
+
+  --space-section: clamp(4.5rem, 4rem + 5vw, 9rem);
+  --container: 1320px;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text-body);
+  font-weight: 400;
+  font-stretch: 100%;
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-h1);
+}
+
+h2 {
+  font-size: var(--text-h2);
+}
+
+h3 {
+  font-size: var(--text-h3);
+  line-height: 1.15;
+}
+
+/* Layout */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--space-section);
+}
+
+/* The content under a section's heading. */
+.section__body {
+  margin-block-start: 3rem;
+}
+
+/* Long-form text, such as the body of a case study. */
+.prose {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 62ch;
+}
+
+.prose h2 {
+  margin-block-start: 1.5rem;
+  font-size: var(--text-h3);
+}
+
+.prose h2:first-child {
+  margin-block-start: 0;
+}
+
+.prose ul,
+.prose ol {
+  display: grid;
+  gap: 0.5rem;
+  padding-inline-start: 1.25rem;
+}
+
+/* Colour blocks */
+
+.band {
+  background: var(--ultramarine);
+  color: var(--white);
+}
+
+.band--ink {
+  background: var(--ink);
+}
+
+.band--tint {
+  background: var(--tint);
+  color: var(--ink);
+}
+
+/* Text */
+
+.lead {
+  max-width: 36ch;
+  font-size: var(--text-lead);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.band:not(.band--tint) .muted {
+  color: var(--ink-on-dark-muted);
+}
+
+/* Links and buttons */
+
+.button {
+  display: inline-block;
+  padding: 0.85em 1.5em;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-stretch: 110%;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out,
+    border-color 150ms ease-out;
+}
+
+.button--light {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
+}
+
+.button--light:hover {
+  background: var(--tint);
+  border-color: var(--tint);
+}
+
+.button--dark {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+.button--dark:hover {
+  background: var(--ultramarine);
+  border-color: var(--ultramarine);
+}
+
+.button--outline {
+  background: transparent;
+  border-color: var(--white);
+  color: var(--white);
+}
+
+.button--outline:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
+}
+
+.text-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.text-link:hover {
+  text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.button--dark:focus-visible {
+  outline-color: var(--ink);
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  padding: 0.75em 1.25em;
+  translate: 0 -200%;
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.skip-link:focus-visible {
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

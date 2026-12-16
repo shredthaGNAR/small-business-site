@@ -1,0 +1,114 @@
+---
+import BaseLayout, { pageTitle } from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ServiceGlyph from '../components/ServiceGlyph.astro';
+import { services } from '../content/services';
+---
+
+<BaseLayout
+  title={pageTitle('Services')}
+  description="Operating model design, process redesign, systems and tools, and interim operations leadership for growing companies."
+>
+  <PageHeader
+    title="Services"
+    lead="Four things, done properly. Most engagements start with one of them and pick up another along the way."
+  />
+
+  {
+    services.map((service, index) => (
+      <section
+        id={service.id}
+        class:list={['service', 'section', { 'band band--tint': index % 2 === 1 }]}
+        aria-labelledby={`${service.id}-title`}
+      >
+        <div class="container service__inner">
+          <div class="service__side">
+            <ServiceGlyph id={service.id} />
+            <h2 id={`${service.id}-title`}>{service.name}</h2>
+            <p class="service__duration">Usually takes {service.duration}</p>
+          </div>
+          <div class="service__body">
+            <p class="lead">{service.summary}</p>
+            <p>{service.description}</p>
+            <h3>What you get</h3>
+            <ul class="service__deliverables">
+              {service.deliverables.map((deliverable) => (
+                <li>{deliverable}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .service {
+    scroll-margin-block: 1rem;
+  }
+
+  .service__inner {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .service__side {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    justify-items: start;
+  }
+
+  .service__side h2 {
+    max-width: 16ch;
+  }
+
+  .service__duration {
+    font-weight: 700;
+  }
+
+  .service__body {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 60ch;
+  }
+
+  .service__deliverables {
+    display: grid;
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .service__deliverables li {
+    position: relative;
+    padding-inline-start: 1.75rem;
+  }
+
+  .service__deliverables li::before {
+    content: '';
+    position: absolute;
+    top: 0.62em;
+    left: 0;
+    width: 0.6rem;
+    height: 0.6rem;
+    background: var(--ultramarine);
+  }
+
+  @media (min-width: 900px) {
+    .service__inner {
+      grid-template-columns: 5fr 7fr;
+      gap: 3rem 5rem;
+    }
+
+    .service__side {
+      position: sticky;
+      top: 2rem;
+    }
+  }
+</style>

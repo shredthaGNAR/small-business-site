@@ -1,0 +1,68 @@
+---
+import { braidPaths } from '../lib/braid';
+import type { Service } from '../content/services';
+
+interface Props {
+  id: Service['id'];
+}
+
+const { id } = Astro.props;
+const braid = braidPaths({ lines: 3, width: 64, height: 64, margin: 8 });
+const grid = [4, 24, 44].flatMap((x) => [4, 24, 44].map((y) => ({ x, y })));
+const owned = new Set(['24,4', '44,24', '4,44']);
+---
+
+<svg
+  class="glyph"
+  viewBox="0 0 64 64"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {
+    id === 'operating-model' && (
+      <>
+        {grid.map(({ x, y }) => (
+          <rect
+            x={x}
+            y={y}
+            width="16"
+            height="16"
+            fill={owned.has(`${x},${y}`) ? 'var(--ultramarine)' : 'none'}
+          />
+        ))}
+      </>
+    )
+  }
+  {id === 'process-redesign' && braid.map(({ d }) => <path d={d} />)}
+  {
+    id === 'systems-tools' && (
+      <>
+        <circle cx="22" cy="32" r="16" />
+        <circle cx="42" cy="32" r="16" />
+        <path d="M32 19.5A16 16 0 0 1 32 44.5A16 16 0 0 1 32 19.5Z" fill="var(--ultramarine)" />
+      </>
+    )
+  }
+  {
+    id === 'interim-leadership' && (
+      <>
+        <rect x="4" y="4" width="56" height="56" stroke-dasharray="7 7" />
+        <circle cx="32" cy="24" r="8" fill="var(--ultramarine)" stroke="none" />
+        <path d="M16 52c0-9 7-15 16-15s16 6 16 15" />
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .glyph {
+    width: 4rem;
+    height: 4rem;
+    overflow: visible;
+  }
+</style>

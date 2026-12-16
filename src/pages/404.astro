@@ -1,0 +1,45 @@
+---
+import BaseLayout, { pageTitle } from '../layouts/BaseLayout.astro';
+import Braid from '../components/Braid.astro';
+---
+
+<BaseLayout title={pageTitle('Page not found')} description="This page does not exist.">
+  <section class="band not-found">
+    <div class="container not-found__inner">
+      <h1>This page doesn’t exist.</h1>
+      <p class="lead">The address may be mistyped, or the page has moved.</p>
+      <div class="not-found__actions">
+        <a class="button button--light" href="/">Go to the home page</a>
+        <a class="button button--outline" href="/contact/">Get in touch</a>
+      </div>
+    </div>
+    <Braid />
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    overflow-x: clip;
+  }
+
+  .not-found__inner {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: clamp(2.5rem, 4vw + 1rem, 5rem) clamp(2rem, 4vw, 4rem);
+    justify-items: start;
+  }
+
+  .not-found h1 {
+    max-width: 12ch;
+  }
+
+  .not-found .lead {
+    color: var(--ink-on-dark-muted);
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+</style>

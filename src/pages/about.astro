@@ -1,0 +1,78 @@
+---
+import BaseLayout, { pageTitle } from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PersonCard from '../components/PersonCard.astro';
+import Steps from '../components/Steps.astro';
+import { people } from '../content/people';
+---
+
+<BaseLayout
+  title={pageTitle('About')}
+  description="Millrace is a deliberately small consultancy: three consultants, no juniors, and the person you talk to first is the person who does the work."
+>
+  <PageHeader
+    title="About"
+    lead="A deliberately small consultancy. Three consultants, no juniors, and the person you talk to first is the person who does the work."
+  />
+
+  <section class="section">
+    <div class="container">
+      <h2>Why we exist</h2>
+      <div class="section__body prose">
+        <p>
+          Millrace started in 2017 with a simple observation: most companies that feel chaotic
+          aren’t short of hard work. They’re short of a way of working that grew with them.
+        </p>
+        <p>
+          We keep the practice small on purpose. You get the people you met, for the whole
+          project.
+        </p>
+        <p>
+          A millrace is the channel that carries water to a mill wheel. It doesn’t turn the wheel
+          itself, but nothing works without it. We think good operations are the same.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band band--tint">
+    <div class="container">
+      <h2>How we work</h2>
+      <div class="section__body">
+        <Steps />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>The team</h2>
+      <ul class="section__body people">
+        {people.map((person) => (
+          <li>
+            <PersonCard {...person} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .people {
+    display: grid;
+    gap: 3rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  @media (min-width: 900px) {
+    .people {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+    }
+  }
+</style>

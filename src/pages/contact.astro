@@ -1,0 +1,108 @@
+---
+import BaseLayout, { pageTitle } from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../content/site';
+import { resolveFormHandler } from '../lib/contact-form';
+import { phoneHref } from '../lib/text';
+
+const handler = resolveFormHandler(site.contactForm);
+---
+
+<BaseLayout
+  title={pageTitle('Contact')}
+  description="Email, call or send a message. We reply within two working days."
+>
+  <PageHeader
+    title="Contact"
+    lead="Tell us a little about what’s going on. We reply within two working days."
+  />
+
+  <section class="section">
+    <div class="container contact">
+      <div class="contact__details">
+        <h2>Reach us directly</h2>
+        <dl>
+          <dt>Email</dt>
+          <dd>
+            <a class="text-link" href={`mailto:${site.email}`}>{site.email}</a>
+          </dd>
+          <dt>Phone</dt>
+          <dd>
+            <a class="text-link" href={phoneHref(site.phone)}>{site.phone}</a>
+          </dd>
+          <dt>Office</dt>
+          <dd>
+            {site.address.street}
+            <br />
+            {site.address.city}
+            <br />
+            {site.address.postcode}
+          </dd>
+          <dt>Hours</dt>
+          <dd>Monday to Friday, 9am to 5.30pm</dd>
+        </dl>
+        {
+          site.social.length > 0 && (
+            <ul class="contact__social">
+              {site.social.map((link) => (
+                <li>
+                  <a class="text-link" href={link.url}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+      <ContactForm email={site.email} handler={handler} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .contact__details {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .contact__details h2 {
+    font-size: var(--text-h3);
+  }
+
+  .contact__details dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem 1.5rem;
+  }
+
+  .contact__details dt {
+    font-weight: 700;
+  }
+
+  .contact__details dd {
+    margin: 0;
+  }
+
+  .contact__social {
+    display: grid;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 900px) {
+    .contact {
+      grid-template-columns: 5fr 7fr;
+      gap: 5rem;
+    }
+  }
+</style>

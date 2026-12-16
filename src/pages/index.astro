@@ -1,0 +1,225 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout, { pageTitle } from '../layouts/BaseLayout.astro';
+import Braid from '../components/Braid.astro';
+import CaseCard from '../components/CaseCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Quote from '../components/Quote.astro';
+import ServiceGlyph from '../components/ServiceGlyph.astro';
+import Steps from '../components/Steps.astro';
+import { services } from '../content/services';
+
+const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+// The pale tint is left out here because this section already sits on it.
+const tones = ['ultramarine', 'ink', 'white'] as const;
+const featured = cases[0];
+if (!featured) {
+  throw new Error('The home page needs at least one case study to show.');
+}
+---
+
+<BaseLayout title={pageTitle()} description="Millrace is a small consultancy that helps growing companies fix the way they work.">
+  <section class="hero">
+    <div class="container hero__inner">
+      <h1 class="hero__title">
+        <span class="hero__line"><span>Your company grew.</span></span>
+        <span class="hero__line"><span>Its way of working didn’t.</span></span>
+      </h1>
+      <div class="hero__more">
+        <p class="lead">
+          We’re a small consultancy that fixes the way growing companies work, so things get
+          done without heroics.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--light" href="/contact/">Get in touch</a>
+          <a class="button button--outline" href="/work/">See our work</a>
+        </div>
+      </div>
+    </div>
+    <Braid animate />
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>What we do</h2>
+      <ul class="section__body services">
+        {
+          services.map((service) => (
+            <li>
+              <ServiceGlyph id={service.id} />
+              <h3>
+                <a href={`/services/#${service.id}`}>{service.name}</a>
+              </h3>
+              <p>{service.summary}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section band band--tint">
+    <div class="container">
+      <h2>Selected work</h2>
+      <ul class="section__body cases">
+        {
+          cases.map((entry, index) => (
+            <li>
+              <CaseCard entry={entry} tone={tones[index % tones.length] ?? 'ultramarine'} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {
+    featured && (
+      <Quote
+        text={featured.data.quote.text}
+        name={featured.data.quote.name}
+        role={featured.data.quote.role}
+        context={featured.data.client}
+      />
+    )
+  }
+
+  <section class="section">
+    <div class="container">
+      <h2>How we work</h2>
+      <div class="section__body">
+        <Steps />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .hero {
+    overflow-x: clip;
+    background: var(--ultramarine);
+    color: var(--white);
+  }
+
+  .hero__inner {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(3rem, 2rem + 5vw, 7rem) clamp(2rem, 1rem + 4vw, 5rem);
+  }
+
+  .hero__title {
+    font-size: var(--text-display);
+  }
+
+  .hero__line {
+    display: block;
+  }
+
+  .hero__more {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .services {
+    display: grid;
+    gap: 3rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .services li {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    justify-items: start;
+  }
+
+  .services a {
+    text-decoration: none;
+  }
+
+  .services a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.08em;
+  }
+
+  .services li p {
+    max-width: 36ch;
+    color: var(--ink-muted);
+  }
+
+  .cases {
+    display: grid;
+    gap: 3rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .cases li {
+    display: grid;
+  }
+
+  @media (min-width: 900px) {
+    .hero__more {
+      grid-auto-flow: column;
+      justify-content: space-between;
+      align-items: center;
+      grid-auto-columns: auto;
+    }
+
+    .services {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem 5rem;
+    }
+
+    .cases {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__line {
+      overflow: hidden;
+      padding-block: 0.1em 0.16em;
+      margin-block: -0.1em -0.16em;
+    }
+
+    .hero__line > span {
+      display: block;
+      transform: translateY(110%);
+      animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero__line:nth-child(2) > span {
+      animation-delay: 0.12s;
+    }
+
+    .hero__more {
+      opacity: 0;
+      animation: fade 0.7s ease-out 0.55s forwards;
+    }
+  }
+
+  @keyframes rise {
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes fade {
+    to {
+      opacity: 1;
+    }
+  }
+</style>

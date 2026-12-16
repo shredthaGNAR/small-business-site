@@ -1,0 +1,139 @@
+---
+import type { FormHandler } from '../lib/contact-form';
+
+interface Props {
+  /** The address the fallback email is sent to. */
+  email: string;
+  handler: FormHandler;
+}
+
+const { email, handler } = Astro.props;
+const netlify = handler.type === 'netlify';
+const mailto = handler.type === 'mailto';
+---
+
+<form
+  class="form"
+  method="POST"
+  action={handler.type === 'endpoint' ? handler.url : undefined}
+  data-netlify={netlify ? 'true' : undefined}
+  data-handler={mailto ? 'mailto' : undefined}
+  data-email={mailto ? email : undefined}
+>
+  {netlify && <input type="hidden" name="form-name" value="contact" />}
+  <div class="form__row">
+    <div class="field">
+      <label for="name">Your name</label>
+      <input id="name" type="text" name="name" autocomplete="name" required />
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" autocomplete="email" required />
+    </div>
+  </div>
+  <div class="field">
+    <label for="company">Company <span class="field__optional">(optional)</span></label>
+    <input id="company" type="text" name="company" autocomplete="organization" />
+  </div>
+  <div class="field">
+    <label for="message">What’s going on?</label>
+    <textarea id="message" name="message" rows="6" required></textarea>
+  </div>
+  <p class="muted form__note">We only use these details to reply to you.</p>
+  {
+    mailto && (
+      <noscript>
+        <p class="form__note">
+          Sending this form needs JavaScript. Email us directly at{' '}
+          <a class="text-link" href={`mailto:${email}`}>
+            {email}
+          </a>
+          .
+        </p>
+      </noscript>
+    )
+  }
+  <p class="form__status" data-status role="status" hidden></p>
+  <button class="button button--dark form__submit" type="submit">Send message</button>
+</form>
+
+{
+  mailto && (
+    <script>
+      import { setupContactForm } from '../scripts/contact-form';
+
+      for (const form of document.querySelectorAll<HTMLFormElement>(
+        'form[data-handler="mailto"]',
+      )) {
+        setupContactForm(form);
+      }
+    </script>
+  )
+}
+
+<style>
+  .form {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .form__row {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .field label {
+    font-weight: 700;
+  }
+
+  .field__optional {
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 0.85em 1em;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    background: var(--white);
+    font-size: 1rem;
+  }
+
+  .field input:focus-visible,
+  .field textarea:focus-visible {
+    outline: 3px solid var(--ultramarine);
+    outline-offset: 2px;
+  }
+
+  .field textarea {
+    min-height: 9rem;
+    resize: vertical;
+  }
+
+  .form__note {
+    font-size: var(--text-small);
+  }
+
+  .form__status:not([hidden]) {
+    padding: 1em 1.25em;
+    background: var(--tint);
+    font-weight: 600;
+  }
+
+  .form__submit {
+    justify-self: start;
+  }
+
+  @media (min-width: 600px) {
+    .form__row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

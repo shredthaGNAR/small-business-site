@@ -1,0 +1,31 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = 'Let’s find out what’s slowing you down.' } = Astro.props;
+---
+
+<section class="cta band">
+  <div class="container cta__inner">
+    <h2>{title}</h2>
+    <a class="button button--light" href="/contact/">Get in touch</a>
+  </div>
+</section>
+
+<style>
+  .cta {
+    padding-block: var(--space-section);
+  }
+
+  .cta__inner {
+    display: grid;
+    gap: 2rem;
+    justify-items: start;
+  }
+
+  .cta h2 {
+    max-width: 18ch;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 5rem);
+  }
+</style>

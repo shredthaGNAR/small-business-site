@@ -1,0 +1,55 @@
+---
+import { process } from '../content/process';
+---
+
+<ol class="steps" role="list">
+  {
+    process.map((step, index) => (
+      <li class="step">
+        <span class="step__number" aria-hidden="true">{index + 1}</span>
+        <h3>{step.name}</h3>
+        <p class="step__duration">{step.duration}</p>
+        <p>{step.description}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .steps {
+    display: grid;
+    gap: 2.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .step {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+  }
+
+  .step__number {
+    color: var(--ultramarine);
+    font-size: var(--text-h2);
+    font-weight: 800;
+    font-stretch: 125%;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .step__duration {
+    font-weight: 700;
+  }
+
+  .step p {
+    max-width: 36ch;
+  }
+
+  @media (min-width: 900px) {
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

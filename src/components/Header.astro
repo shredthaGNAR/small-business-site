@@ -1,0 +1,121 @@
+---
+import { site } from '../content/site';
+import Mark from './Mark.astro';
+
+interface Props {
+  /** The path of the page being shown, such as "/work/". */
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const pages = [
+  { href: '/services/', label: 'Services' },
+  { href: '/work/', label: 'Work' },
+  { href: '/about/', label: 'About' },
+];
+const showContactLink = currentPath !== '/contact/';
+---
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="header__brand" href="/">
+      <Mark />
+      <span>{site.name}</span>
+    </a>
+    {
+      showContactLink && (
+        <a class="button button--outline header__cta" href="/contact/">
+          Get in touch
+        </a>
+      )
+    }
+    <nav aria-label="Main">
+      <ul class="nav">
+        {
+          pages.map((page) => (
+            <li>
+              <a href={page.href} aria-current={page.href === currentPath ? 'page' : undefined}>
+                {page.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  /* On a phone the brand and the contact button share the first row and the links take the second. */
+  .header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    padding-block: 1.25rem 0;
+  }
+
+  .header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    font-stretch: 125%;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+
+  .header__cta {
+    padding: 0.6em 1.1em;
+    font-size: var(--text-small);
+  }
+
+  .nav {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav a {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .nav a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+
+  .nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (min-width: 900px) {
+    .header__inner {
+      flex-wrap: nowrap;
+      gap: 2rem;
+      padding-block: 2rem 0;
+    }
+
+    .header__cta {
+      order: 1;
+      padding: 0.85em 1.5em;
+      font-size: 1rem;
+    }
+
+    .nav {
+      flex-basis: auto;
+      margin-inline-start: auto;
+    }
+  }
+</style>
